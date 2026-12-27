@@ -210,31 +210,6 @@
         pointer-events: auto;
       }
 
-      .toast {
-        position: fixed;
-        right: 24px;
-        bottom: 24px;
-        z-index: 1300;
-        width: min(390px, calc(100vw - 32px));
-        padding: 16px 20px;
-        border: 1px solid var(--border-color);
-        border-radius: 14px;
-        background: var(--surface-color);
-        color: var(--text-color);
-        box-shadow: 0 16px 40px rgba(15, 23, 42, 0.2);
-        opacity: 0;
-        transform: translateY(14px);
-        pointer-events: none;
-        transition:
-          opacity 0.25s ease,
-          transform 0.25s ease;
-      }
-
-      .toast.is-visible {
-        opacity: 1;
-        transform: translateY(0);
-      }
-
       button,
       a.btn-primary {
         transition:
@@ -1604,6 +1579,7 @@
                     src="image/tentang.webp"
                     alt="alt2"
                     class="rounded-xl shadow-xl w-full h-full object-cover"
+                    id="school-profile-photo-front"
                   />
                 </div>
                 <div
@@ -1613,6 +1589,7 @@
                     src="image/tentang.webp"
                     alt="alt"
                     class="w-full h-full object-cover"
+                    id="school-profile-photo-back"
                   />
                   <div
                     class="absolute inset-0 bg-black/50 flex items-center justify-center px-4"
@@ -1646,54 +1623,36 @@
 
           <div class="md:w-1/2" data-aos="fade-left">
             <h3 class="text-2xl font-bold text-gray-800 mb-4">Visi</h3>
-            <p class="text-gray-700 mb-6">
-              Menjadikan SMK HEPWETI Ciamis sebagai pusat pencetak wirausahawan muda yang kreatif, inovatif, dan berkarakter Teknopreneur di tahun 2030.
+            <p class="text-gray-700 mb-6" id="school-vision">
+              Memuat visi sekolah...
             </p>
 
             <h3 class="text-2xl font-bold text-gray-800 mb-4">Misi</h3>
-            <ul class="text-gray-700 space-y-3">
-              <li
-                class="flex items-start"
-                data-aos="fade-up"
-                data-aos-delay="100"
-              >
-                <i class="fas fa-check-circle text-green-600 mt-1 mr-2"></i>
-                <span>Mengembangkan pembelajaran project based learning yang berbasis produk nyata dan kebutuhan pasar</span>
-              </li>
-              <li
-                class="flex items-start"
-                data-aos="fade-up"
-                data-aos-delay="200"
-              >
-                <i class="fas fa-check-circle text-green-600 mt-1 mr-2"></i>
-                <span>Mewujudkan SMK HEPWETI Ciamis sebagai teaching industry yang produknya dijual dan menguntungkan</span>
-              </li>
-              <li
-                class="flex items-start"
-                data-aos="fade-up"
-                data-aos-delay="300"
-              >
-                <i class="fas fa-check-circle text-green-600 mt-1 mr-2"></i>
-                <span>Menanamkan nilai mandiri, kreatif, dan pantang menyerah melalui program kewirausahaan</span>
-              </li>
-              <li
-                class="flex items-start"
-                data-aos="fade-up"
-                data-aos-delay="400"
-              >
-                <i class="fas fa-check-circle text-green-600 mt-1 mr-2"></i>
-                <span>Menerapkan digital marketing untuk memasarkan produk siswa ke pasar lokal dan nasional</span>
-              </li>
-              <li
-                class="flex items-start"
-                data-aos="fade-up"
-                data-aos-delay="500"
-              >
-                <i class="fas fa-check-circle text-green-600 mt-1 mr-2"></i>
-                <span>Membentuk lulusan yang beriman, beretika, dan cinta produk Indonesia</span>
-              </li>
+            <ul class="text-gray-700 space-y-3" id="school-mission">
+              <li>Memuat misi sekolah...</li>
             </ul>
+            <p class="text-red-600 mt-3 hidden" id="school-profile-error" role="alert">
+              Data Visi dan Misi belum dapat dimuat. Silakan coba muat ulang halaman.
+            </p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ppdb" class="py-16 bg-gray-50">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-10">
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-800">PPDB Online</h2>
+          <div class="section-divider"></div>
+          <p class="text-gray-600 max-w-3xl mx-auto">
+            Daftarkan diri Anda secara online melalui formulir PPDB SMK HEPWETI CIAMIS.
+          </p>
+        </div>
+        <div class="text-center mt-8">
+          <a href="index.php?page=ppdb" class="hero-button hero-button-primary">
+            Daftar Sekarang
+            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          </a>
         </div>
       </div>
     </section>
@@ -2031,58 +1990,23 @@
           </p>
         </div>
 
-        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-          <div class="overflow-hidden rounded-lg">
-            <img
-              src="image/dul.jpeg"
-              alt="Guru muda SMKS HEPWETI CIAMIS"
-              class="w-full aspect-[3/4] object-cover hover:scale-110 transition duration-300"
-            />
-          </div>
-
-          <div class="overflow-hidden rounded-lg">
-            <img
-              src="image/dul.jpeg"
-              alt="Siswa SMKS HEPWETI CIAMIS sedang presentasi proyek teknologi di depan kelas"
-              class="w-full h-48 object-cover hover:scale-110 transition duration-300"
-            />
-          </div>
-          <div class="overflow-hidden rounded-lg">
-            <img
-              src="image/dul.jpeg"
-              alt="Kegiatan shalat berjamaah di musholla sekolah dengan siswa berbaris rapi"
-              class="w-full h-48 object-cover hover:scale-110 transition duration-300"
-            />
-          </div>
-          <div class="overflow-hidden rounded-lg">
-            <img
-              src="image/dul.jpeg"
-              alt="Kompetisi robotika antar sekolah dengan siswa SMKS HEPWETI CIAMIS sedang menguji robot"
-              class="w-full h-48 object-cover hover:scale-110 transition duration-300"
-            />
-          </div>
-          <div class="overflow-hidden rounded-lg">
-            <img
-              src="image/dul.jpeg"
-              alt="Kegiatan belajar di laboratorium komputer dengan siswa fokus pada layar monitor"
-              class="w-full h-48 object-cover hover:scale-110 transition duration-300"
-            />
-          </div>
-          <div class="overflow-hidden rounded-lg">
-            <img
-              src="image/dul.jpeg"
-              alt="Upacara bendera di lapangan sekolah dengan seluruh siswa mengenakan seragam"
-              class="w-full h-48 object-cover hover:scale-110 transition duration-300"
-            />
-          </div>
-          <div class="overflow-hidden rounded-lg">
-            <img
-              src="image/dul.jpeg"
-              alt="Siswa SMKS HEPWETI CIAMIS menerima penghargaan di sebuah kompetisi teknologi"
-              class="w-full h-48 object-cover hover:scale-110 transition duration-300"
-            />
-          </div>
-        </div>
+        <p id="teacher-gallery-loading" class="text-center text-gray-600">
+          Memuat foto guru...
+        </p>
+        <div
+          id="teacher-gallery-grid"
+          class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"
+        ></div>
+        <p id="teacher-gallery-empty" class="hidden text-center text-gray-600">
+          Belum ada data guru dengan foto.
+        </p>
+        <p
+          id="teacher-gallery-error"
+          class="hidden text-center text-red-600"
+          role="alert"
+        >
+          Foto guru belum dapat dimuat. Silakan coba muat ulang halaman.
+        </p>
 
         <div class="text-center mt-8">
           <a
@@ -2107,71 +2031,9 @@
           </p>
         </div>
 
-        <div class="flex flex-col lg:flex-row gap-8">
-          <!-- Form Kontak -->
-          <div id="daftar" class="lg:w-1/2">
-            <div class="bg-white p-8 rounded-lg shadow-md">
-              <h3 class="text-2xl font-bold text-gray-800 mb-6">Kirim Pesan</h3>
-              <form id="contact-form" novalidate>
-                <div class="mb-4">
-                  <label for="name" class="block text-gray-700 mb-2"
-                    >Nama Lengkap</label
-                  >
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    required
-                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-600"
-                  />
-                </div>
-                <div class="mb-4">
-                  <label for="email" class="block text-gray-700 mb-2"
-                    >Email</label
-                  >
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    required
-                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-600"
-                  />
-                </div>
-                <div class="mb-4">
-                  <label for="phone" class="block text-gray-700 mb-2"
-                    >Nomor Telepon</label
-                  >
-                  <input
-                    type="tel"
-                    id="phone"
-                    name="phone"
-                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-600"
-                  />
-                </div>
-                <div class="mb-4">
-                  <label for="message" class="block text-gray-700 mb-2"
-                    >Pesan</label
-                  >
-                  <textarea
-                    id="message"
-                    name="message"
-                    rows="4"
-                    required
-                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-600"
-                  ></textarea>
-                </div>
-                <button
-                  type="submit"
-                  class="btn-primary px-6 py-3 rounded-full font-medium w-full"
-                >
-                  Kirim Pesan
-                </button>
-              </form>
-            </div>
-          </div>
-
+        <div class="flex flex-col gap-8">
           <!-- Info Kontak & Peta -->
-          <div class="lg:w-1/2 space-y-6">
+          <div class="w-full space-y-6">
             <div class="bg-white p-8 rounded-lg shadow-md">
               <h3 class="text-2xl font-bold text-gray-800 mb-6">
                 Informasi Kontak
@@ -2282,7 +2144,7 @@
             <h3 class="text-xl font-bold mb-4">Link Cepat</h3>
             <ul class="space-y-2">
               <li>
-                <a href="#" class="text-gray-400 hover:text-green-500"
+                <a href="index.php?page=ppdb" class="text-gray-400 hover:text-green-500"
                   >Pendaftaran Online</a
                 >
               </li>
@@ -2424,8 +2286,6 @@
     >
       <i class="fas fa-arrow-up"></i>
     </button>
-    <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
     <!-- JavaScript -->
     <script>
       // Scroll progress and back-to-top visibility
@@ -2566,46 +2426,117 @@
         window.setTimeout(() => ripple.remove(), 600);
       });
 
-      // Contact form validation and non-submitting feedback
-      const contactForm = document.getElementById("contact-form");
-      const toast = document.getElementById("toast");
-      let toastTimeout;
+    </script>
+    <script>
+      fetch("index.php?page=teachers-gallery", {
+        headers: { Accept: "application/json" },
+        cache: "no-store",
+      })
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error("Gagal memuat foto guru.");
+          }
+          return response.json();
+        })
+        .then((data) => {
+          if (
+            !Array.isArray(data.teachers) ||
+            !data.teachers.every(
+              (teacher) =>
+                typeof teacher.name === "string" &&
+                typeof teacher.photo === "string",
+            )
+          ) {
+            throw new Error("Format data foto guru tidak valid.");
+          }
 
-      function showToast(message) {
-        toast.textContent = message;
-        toast.classList.add("is-visible");
-        window.clearTimeout(toastTimeout);
-        toastTimeout = window.setTimeout(() => {
-          toast.classList.remove("is-visible");
-        }, 4500);
-      }
+          const gallery = document.getElementById("teacher-gallery-grid");
+          gallery.replaceChildren(
+            ...data.teachers.map((teacher) => {
+              const card = document.createElement("div");
+              card.className = "overflow-hidden rounded-lg card-interactive";
+              const image = document.createElement("img");
+              image.src = teacher.photo;
+              image.alt = `Foto ${teacher.name}`;
+              image.className =
+                "w-full aspect-[3/4] object-cover hover:scale-110 transition duration-300";
+              const name = document.createElement("p");
+              name.className =
+                "mt-2 text-center font-semibold text-gray-800";
+              name.textContent = teacher.name;
+              card.append(image, name);
+              return card;
+            }),
+          );
 
-      const nameField = document.getElementById("name");
-      const messageField = document.getElementById("message");
+          document
+            .getElementById("teacher-gallery-loading")
+            .classList.add("hidden");
+          if (data.teachers.length === 0) {
+            document
+              .getElementById("teacher-gallery-empty")
+              .classList.remove("hidden");
+          }
+        })
+        .catch((error) => {
+          console.error(error);
+          document
+            .getElementById("teacher-gallery-loading")
+            .classList.add("hidden");
+          document
+            .getElementById("teacher-gallery-error")
+            .classList.remove("hidden");
+        });
+    </script>
+    <script>
+      fetch("index.php?page=school-profile-data", {
+        headers: { Accept: "application/json" },
+        cache: "no-store",
+      })
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error("Gagal memuat data profil sekolah.");
+          }
+          return response.json();
+        })
+        .then((profile) => {
+          if (
+            typeof profile.vision !== "string" ||
+            !Array.isArray(profile.mission) ||
+            !profile.mission.every((item) => typeof item === "string") ||
+            typeof profile.photo !== "string"
+          ) {
+            throw new Error("Format data profil sekolah tidak valid.");
+          }
 
-      [nameField, messageField].forEach((field) => {
-        field.addEventListener("input", () => field.setCustomValidity(""));
-      });
-
-      contactForm.addEventListener("submit", (event) => {
-        event.preventDefault();
-        nameField.setCustomValidity(
-          nameField.value.trim() ? "" : "Silakan isi nama lengkap.",
-        );
-        messageField.setCustomValidity(
-          messageField.value.trim() ? "" : "Silakan isi pesan Anda.",
-        );
-
-        if (!contactForm.checkValidity()) {
-          contactForm.reportValidity();
-          showToast("Periksa kembali data pada formulir sebelum melanjutkan.");
-          return;
-        }
-
-        showToast(
-          "Formulir tervalidasi. Fitur pengiriman pesan belum terhubung.",
-        );
-      });
+          document.getElementById("school-vision").textContent = profile.vision;
+          document.getElementById("school-profile-photo-front").src = profile.photo;
+          document.getElementById("school-profile-photo-back").src = profile.photo;
+          const mission = document.getElementById("school-mission");
+          mission.replaceChildren(
+            ...profile.mission.map((text) => {
+              const item = document.createElement("li");
+              item.className = "flex items-start";
+              item.setAttribute("data-aos", "fade-up");
+              const icon = document.createElement("i");
+              icon.className = "fas fa-check-circle text-green-600 mt-1 mr-2";
+              icon.setAttribute("aria-hidden", "true");
+              const content = document.createElement("span");
+              content.textContent = text;
+              item.append(icon, content);
+              return item;
+            }),
+          );
+          if (window.AOS) {
+            window.AOS.refresh();
+          }
+        })
+        .catch((error) => {
+          console.error(error);
+          document.getElementById("school-profile-error").classList.remove("hidden");
+          document.getElementById("school-vision").textContent = "";
+          document.getElementById("school-mission").replaceChildren();
+        });
     </script>
   </body>
 </html>

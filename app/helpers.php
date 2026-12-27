@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 function layout_header(string $title): void {
     $user = current_user();
     $flash = get_flash();
@@ -22,17 +22,16 @@ function layout_header(string $title): void {
   <?php
   $menus = [
     ['dashboard','grid-1x2','Dashboard',['admin','guru','siswa']],
-    ['students','people','Data Siswa',['admin','guru']],
     ['teachers','person-badge','Data Guru',['admin']],
+    ['students','people','Data Siswa',['admin','guru']],
+    ['profile','person-circle','Profil Sekolah',['admin','guru','siswa']],
+    ['facilities','buildings','Fasilitas Sekolah',['admin','guru','siswa']],
     ['majors','diagram-3','Program Keahlian',['admin']],
     ['classes','building','Data Kelas',['admin','guru']],
     ['grades','journal-check','Nilai & Rapor',['admin','guru','siswa']],
     ['internships','briefcase','PKL / Prakerin',['admin','guru','siswa']],
-    ['payments','wallet2','Keuangan / SPP',['admin','siswa']],
-    ['library','book','Perpustakaan',['admin','guru','siswa']],
-    ['elearning','laptop','E-learning',['admin','guru','siswa']],
     ['ppdb','person-plus','PPDB Online',['admin']],
-        ['event-hfc','calendar-event','Event HFC',['admin','guru','siswa']],
+        ['event-hfc','calendar-event','PROGRAM KEGIATAN SEKOLAH',['admin','guru','siswa']],
     ['reports','file-earmark-pdf','Cetak Laporan',['admin','guru']],
     ['users','shield-lock','Pengguna',['admin']]
   ];
@@ -68,4 +67,48 @@ function page_title(string $title): void { layout_header($title); }
 function post_string(string $key): string { return trim((string)($_POST[$key] ?? '')); }
 function can_manage(): bool { return in_array(current_user()['role'] ?? '', ['admin','guru'], true); }
 
+function ensure_teacher_photo_column(PDO $pdo): void {
+    $photoColumn = $pdo->query("SHOW COLUMNS FROM teachers LIKE 'photo_path'")->fetch();
+    if (!$photoColumn) {
+        $pdo->exec('ALTER TABLE teachers ADD photo_path VARCHAR(255) NULL');
+    }
+}
+
+function school_profile_data(PDO $pdo): array {
+    $pdo->exec("
+        CREATE TABLE IF NOT EXISTS school_profile (
+         id TINYINT PRIMARY KEY,
+         vision TEXT NOT NULL,
+         mission TEXT NOT NULL,
+         photo_path VARCHAR(255) NOT NULL DEFAULT 'image/tentang.webp',
+         updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+        ) ENGINE=InnoDB
+    ");
+
+    $photoColumn = $pdo->query("SHOW COLUMNS FROM school_profile LIKE 'photo_path'")->fetch();
+    if (!$photoColumn) {
+        $pdo->exec("ALTER TABLE school_profile ADD photo_path VARCHAR(255) NOT NULL DEFAULT 'image/tentang.webp'");
+    }
+
+    $defaultVision = 'Menjadikan SMK HEPWETI Ciamis sebagai pusat pencetak wirausahawan muda yang kreatif, inovatif, dan berkarakter Teknopreneur di tahun 2030.';
+    $defaultMission = implode("\n", [
+        'Mengembangkan pembelajaran project based learning yang berbasis produk nyata dan kebutuhan pasar',
+        'Mewujudkan SMK HEPWETI Ciamis sebagai teaching industry yang produknya dijual dan menguntungkan',
+        'Menanamkan nilai mandiri, kreatif, dan pantang menyerah melalui program kewirausahaan',
+        'Menerapkan digital marketing untuk memasarkan produk siswa ke pasar lokal dan nasional',
+        'Membentuk lulusan yang beriman, beretika, dan cinta produk Indonesia'
+    ]);
+
+    $stmt = $pdo->prepare('SELECT vision, mission, photo_path FROM school_profile WHERE id = 1');
+    $stmt->execute();
+    $profile = $stmt->fetch();
+
+    if (!$profile) {
+        $insert = $pdo->prepare('INSERT INTO school_profile(id, vision, mission) VALUES(1, ?, ?)');
+        $insert->execute([$defaultVision, $defaultMission]);
+        return ['vision' => $defaultVision, 'mission' => $defaultMission, 'photo_path' => 'image/tentang.webp'];
+    }
+
+    return $profile;
+}
 

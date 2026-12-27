@@ -25,26 +25,43 @@ if ($_SERVER['REQUEST_METHOD']==='POST' && can_manage()) {
   header('Location: '.url('event-hfc')); exit;
 }
 $events=$pdo->query("SELECT * FROM events_hfc ORDER BY event_date DESC")->fetchAll();
-page_title('Event HFC');
+$featuredPrograms = [
+  [
+    'title' => 'Tahfizh Quran',
+    'description' => 'Program penghafalan Al-Quran dengan target minimal 3 juz selama 3 tahun belajar.',
+    'image' => 'program.webp',
+  ],
+  [
+    'title' => 'Teknologi Informasi',
+    'description' => 'Pembelajaran pemrograman, jaringan komputer, dan pengembangan aplikasi website.',
+    'image' => 'program2.png',
+  ],
+  [
+    'title' => 'Robotika & IoT',
+    'description' => 'Pengembangan kompetensi dalam bidang robotika dan Internet of Things melalui berbagai proyek.',
+    'image' => 'program3.jpg',
+  ],
+];
+page_title('PROGRAM KEGIATAN SEKOLAH');
 ?>
 <?php if (can_manage()): ?>
 <div class="panel">
-  <div class="panel-heading"><div><h5>Tambah Event</h5><small>Isi data kegiatan SMK Hepweti Ciamis.</small></div></div>
+  <div class="panel-heading"><div><h5>Tambah Kegiatan Sekolah</h5><small>Isi data kegiatan SMK Hepweti Ciamis.</small></div></div>
   <form method="post" class="record-form">
     <input type="hidden" name="_csrf" value="<?=e(csrf_token())?>">
     <div class="row g-3">
-      <div class="col-md-5"><label class="form-label">Nama Event</label><input name="title" class="form-control" required></div>
+      <div class="col-md-5"><label class="form-label">Nama Kegiatan</label><input name="title" class="form-control" required></div>
       <div class="col-md-3"><label class="form-label">Tanggal</label><input type="date" name="event_date" class="form-control" required></div>
       <div class="col-md-4"><label class="form-label">Lokasi</label><input name="location" class="form-control"></div>
       <div class="col-12"><label class="form-label">Deskripsi</label><textarea name="description" class="form-control" rows="3"></textarea></div>
-      <div class="col-12"><button class="btn btn-primary">Simpan Event</button></div>
+      <div class="col-12"><button class="btn btn-primary">Simpan Kegiatan</button></div>
     </div>
   </form>
 </div>
 <?php endif; ?>
 <div class="panel">
-  <div class="panel-heading"><div><h5>Daftar Event</h5><small><?=count($events)?> event tercatat.</small></div></div>
-  <?php if (!$events): ?><p class="text-muted mb-0">Belum ada event.</p><?php endif; ?>
+  <div class="panel-heading"><div><h5>Daftar Kegiatan</h5><small><?=count($events)?> kegiatan · <?=count($featuredPrograms)?> program unggulan.</small></div></div>
+  <?php if (!$events && !$featuredPrograms): ?><p class="text-muted mb-0">Belum ada kegiatan.</p><?php endif; ?>
   <?php foreach ($events as $ev): ?>
   <div class="d-flex justify-content-between align-items-start border-bottom py-3">
     <div>
@@ -59,6 +76,21 @@ page_title('Event HFC');
       <button class="btn btn-sm btn-outline-danger">Hapus</button>
     </form>
     <?php endif; ?>
+  </div>
+  <?php endforeach; ?>
+  <?php foreach ($featuredPrograms as $program): ?>
+  <div class="d-flex align-items-start gap-3 border-bottom py-3">
+    <img
+      src="<?=e(BASE_URL)?>/image/<?=e($program['image'])?>"
+      alt="<?=e($program['title'])?>"
+      class="rounded flex-shrink-0"
+      style="width:96px;height:68px;object-fit:cover"
+    >
+    <div>
+      <strong><?=e($program['title'])?></strong>
+      <span class="badge text-bg-success ms-2">Program Unggulan</span>
+      <p class="text-muted mb-0 mt-1"><?=e($program['description'])?></p>
+    </div>
   </div>
   <?php endforeach; ?>
 </div>

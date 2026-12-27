@@ -1,10 +1,10 @@
-﻿<?php
+<?php
 require __DIR__.'/config.php';
 require __DIR__.'/app/helpers.php';
 verify_csrf();
 
 $page = $_GET['page'] ?? (current_user() ? 'dashboard' : 'login');
-$public = ['login', 'ppdb'];
+$public = ['login', 'ppdb', 'school-profile-data', 'ppdb-summary', 'teachers-gallery'];
 if (!in_array($page, $public, true)) require_login();
 
 if ($page === 'login' && current_user()) { header('Location: '.url('dashboard')); exit; }
@@ -27,7 +27,11 @@ $routes = [
     'elearning' => 'elearning.php',
     'reports' => 'reports.php',
     'users' => 'users.php',
-    'profile' => 'profile.php'
+    'profile' => 'profile.php',
+    'facilities' => 'facilities.php',
+    'school-profile-data' => 'school-profile-data.php',
+    'ppdb-summary' => 'ppdb-summary.php',
+    'teachers-gallery' => 'teachers-gallery.php'
 ];
 
 if (!isset($routes[$page])) { http_response_code(404); $page='dashboard'; }
